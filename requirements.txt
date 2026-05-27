@@ -1,0 +1,14 @@
+# ── RSS Fetching ──────────────────────────────────────────────────
+feedparser==6.0.11
+requests==2.32.3
+
+# ── LLM Clients ──────────────────────────────────────────────────
+anthropic==0.49.0        # Claude (original script)
+openai==1.82.0           # DeepSeek (uses OpenAI-compatible API)
+google-genai==1.17.0     # Gemini
+
+# ── Notion ────────────────────────────────────────────────────────
+notion-client==2.3.0
+
+# ── Environment Variables ─────────────────────────────────────────
+python-dotenv==1.1.0

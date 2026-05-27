@@ -26,7 +26,10 @@ import json
 import urllib.parse
 import feedparser
 import requests
+from pathlib import Path
 from datetime import date, datetime, timezone
+from dotenv import load_dotenv
+load_dotenv(dotenv_path=Path(__file__).resolve().with_name(".env"))
 from openai import OpenAI
 from notion_client import Client as NotionClient
 
@@ -80,7 +83,8 @@ hiring_likelihood for DevOps/Cloud roles:
 def get_date_filter(target_date: date) -> str:
     """Returns Google News date range filter for a full day."""
     date_str = target_date.strftime("%Y-%m-%d")
-    return f"after:{date_str} before:{date_str}"
+    next_day_str = (target_date.fromordinal(target_date.toordinal() + 1)).strftime("%Y-%m-%d")
+    return f"after:{date_str} before:{next_day_str}"
 
 
 # ── Step 1: Fetch RSS ─────────────────────────────────────────────────────────

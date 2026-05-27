@@ -93,23 +93,72 @@ Notes:
 
 ## 7) Notion Setup (Required)
 
-1. Create a Notion integration in Notion settings.
-2. Copy the integration token into `NOTION_API_KEY`.
-3. Create/open your target Notion database.
-4. Share the database with your integration (very important).
-5. Copy database ID into `NOTION_DATABASE_ID`.
+### 7.1 Create Notion Integration (Get API Key)
 
-Expected database properties used by the script:
-- `Company` (title)
-- `Sector` (rich_text)
-- `Event` (select)
-- `Funding Round` (rich_text)
-- `Amount` (rich_text)
-- `Hiring Likelihood` (select)
-- `Source` (rich_text)
-- `Article URL` (url)
-- `Detected On` (date)
-- `Notes` (rich_text)
+1. Open Notion in browser.
+2. Go to `Settings` -> `Connections` (or `Integrations` in some workspaces).
+3. Click `Develop or manage integrations` (opens `https://www.notion.so/my-integrations`).
+4. Click `+ New integration`.
+5. Enter:
+   - Name: `Google News Tracker`
+   - Workspace: select your workspace
+6. Click `Submit`.
+7. Copy the `Internal Integration Token`.
+8. Put it in `.env`:
+
+```env
+NOTION_API_KEY=secret_xxxxx
+```
+
+### 7.2 Create the Notion Database
+
+1. In Notion, create a new page.
+2. Type `/table` and select `Table - Full page`.
+3. Name the database (example: `Scaleup Tracker`).
+4. Create these properties exactly:
+
+- `Company` -> `Title`
+- `Sector` -> `Text`
+- `Event` -> `Select`
+- `Funding Round` -> `Text`
+- `Amount` -> `Text`
+- `Hiring Likelihood` -> `Select`
+- `Source` -> `Text`
+- `Article URL` -> `URL`
+- `Detected On` -> `Date`
+- `Notes` -> `Text`
+
+Recommended select options:
+- `Event`: `Funding`, `Expansion`, `Hiring`, `Pivot`, `Other`
+- `Hiring Likelihood`: `High`, `Medium`, `Low`
+
+### 7.3 Share Database with Integration
+
+1. Open your database page.
+2. Click `Share` (top-right).
+3. Click `Invite`.
+4. Search your integration name (`Google News Tracker`) and select it.
+5. Grant access.
+
+This step is mandatory. Without it, Notion API writes will fail.
+
+### 7.4 Get Database ID
+
+1. Open the database as a full page.
+2. Copy the page URL.
+3. Extract the database ID from the URL (32-char value, sometimes with dashes).
+4. Set it in `.env`:
+
+```env
+NOTION_DATABASE_ID=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+### 7.5 Final `.env` Notion Values
+
+```env
+NOTION_API_KEY=secret_xxxxx
+NOTION_DATABASE_ID=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
 
 ---
 

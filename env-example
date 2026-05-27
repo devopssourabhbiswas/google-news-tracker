@@ -1,0 +1,13 @@
+# ── LLM API Keys ──────────────────────────────────────────────────
+# Claude (original script)
+ANTHROPIC_API_KEY=your_anthropic_api_key_here
+
+# DeepSeek
+DEEPSEEK_API_KEY=your_deepseek_api_key_here
+
+# Gemini
+GEMINI_API_KEY=your_gemini_api_key_here
+
+# ── Notion ────────────────────────────────────────────────────────
+NOTION_API_KEY=your_notion_integration_token_here
+NOTION_DATABASE_ID=your_notion_database_id_here
